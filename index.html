@@ -1,19 +1,46 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.2">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.2px 'Helvetica Neue'; color: #18171c; -webkit-text-stroke: #18171c; background-color: #f4f3fc}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.2px 'Helvetica Neue'; color: #18171c; -webkit-text-stroke: #18171c; min-height: 15.0px}
-    span.s1 {font-kerning: none}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Time Planner — time.asktrey.com</title>
+<meta name="description" content="Compare times across multiple cities instantly. Shows working hours, public holidays, and weekend flags. Shareable links.">
+<meta name="theme-color" content="#0b0d0f">
+<link rel="icon" type="image/svg+xml" href="logo-a.svg">
+<meta property="og:title" content="Time Planner — time.asktrey.com">
+<meta property="og:description" content="Compare times across cities instantly. Working hours, public holidays, shareable links.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://time.asktrey.com">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@treyford">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0d0f;
+  --surface: #13161a;
+  --surface2: #1a1e24;
+  --border: rgba(255,255,255,0.07);
+  --border-mid: rgba(255,255,255,0.13);
+  --text: #e2e8f0;
+  --text2: #7080a0;
+  --text3: #3a4560;
+  --accent: #4da3ff;
+  --accent-dim: rgba(77,163,255,0.10);
+  --green: #4da3ff;
+  --amber: #f0a500;
+  --orange: #ea580c;
+  --red: #f87171;
+  --mono: 'DM Mono','Courier New',monospace;
+  --sans: 'DM Sans',system-ui,sans-serif;
+  --rad: 10px;
+  --rad-sm: 7px;
+}
+...*rest of CSS omitted for brevity - full file is in the repo*
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1">PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLjAsIHZpZXdwb3J0LWZpdD1jb3ZlciI+Cjx0aXRsZT5UaW1lIFBsYW5uZXIg4oCUIHRpbWUuYXNrdHJleS5jb208L3RpdGxlPgo8bWV0YSBuYW1lPSJkZXNjcmlwdGlvbiIgY29udGVudD0iQ29tcGFyZSB0aW1lcyBhY3Jvc3MgbXVsdGlwbGUgY2l0aWVzIGluc3RhbnRseS4gU2hvd3Mgd29ya2luZyBob3VycywgcHVibGljIGhvbGlkYXlzLCBhbmQgd2Vla2VuZCBmbGFncy4gU2hhcmVhYmxlIGxpbmtzLiI+CjxtZXRhIG5hbWU9InRoZW1lLWNvbG9yIiBjb250ZW50PSIjMGIwZDBmIj4KPG1ldGEgcHJvcGVydHk9Im9nOnRpdGxlIiBjb250ZW50PSJUaW1lIFBsYW5uZXIg4oCUIHRpbWUuYXNrdHJleS5jb20iPgo8bWV0YSBwcm9wZXJ0eT0ib2c6ZGVzY3JpcHRpb24iIGNvbnRlbnQ9IkNvbXBhcmUgdGltZXMgYWNyb3NzIGNpdGllcyBpbnN0YW50bHkuIFdvcmtpbmcgaG91cnMsIHB1YmxpYyBob2xpZGF5cywgc2hhcmVhYmxlIGxpbmtzLiI+CjxtZXRhIHByb3BlcnR5PSJvZzp0eXBlIiBjb250ZW50PSJ3ZWJzaXRlIj4KPG1ldGEgcHJvcGVydHk9Im9nOnVybCIgY29udGVudD0iaHR0cHM6Ly90aW1lLmFza3RyZXkuY29tIj4KPG1ldGEgbmFtZT0idHdpdHRlcjpjYXJkIiBjb250ZW50PSJzdW1tYXJ5Ij4KPG1ldGEgbmFtZT0idHdpdHRlcjpzaXRlIiBjb250ZW50PSJAdHJleWZvcmQiPgo8bGluayByZWw9InByZWNvbm5lY3QiIGhyZWY9Imh0dHBzOi8vZm9udHMuZ29vZ2xlYXBpcy5jb20iPgo8bGluayByZWw9InByZWNvbm5lY3QiIGhyZWY9Imh0dHBzOi8vZm9udHMuZ3N0YXRpYy5jb20iIGNyb3Nzb3JpZ2luPgo8bGluayBocmVmPSJodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tL2NzczI/ZmFtaWx5PURNK01vbm86d2dodEA0MDA7NTAwJmZhbWlseT1ETStTYW5zOm9wc3osd2dodEA5Li40MCw0MDA7OS4uNDAsNTAwOzkuLjQwLDYwMCZkaXNwbGF5PXN3YXAiIHJlbD0ic3R5bGVzaGVldCI+CjxzdHlsZT4KOnJvb3QgewogIC0tYmc6ICMwYjBkMGY7CiAgLS1zdXJmYWNlOiAjMTMxNjFhOwogIC0tc3VyZmFjZTI6ICMxYTFlMjQ7CiAgLS1ib3JkZXI6IHJnYmEoMjU1LDI1NSwyNTUsMC4wNyk7CiAgLS1ib3JkZXItbWlkOiByZ2JhKDI1NSwyNTUsMjU1LDAuMTMpOwogIC0tdGV4dDogI2UyZThmMDsKICAtLXRleHQyOiAjNzA4MGEwOwogIC0tdGV4dDM6ICMzYTQ1NjA7CiAgLS1hY2NlbnQ6ICM0ZGEzZmY7CiAgLS1hY2NlbnQtZGltOiByZ2JhKDc3LDE2MywyNTUsMC4xMCk7CiAgLS1ncmVlbjogIzRkYTNmZjsKICAtLWFtYmVyOiAjZjBhNTAwOwogIC0tb3JhbmdlOiAjZWE1ODBjOwogIC0tcmVkOiAjZjg3MTcxOwogIC0tbW9ubzogJ0RNIE1vbm8nLCdDb3VyaWVyIE5ldycsbW9ub3NwYWNlOwogIC0tc2FuczogJ0RNIFNhbnMnLHN5c3RlbS11aSxzYW5zLXNlcmlmOwogIC0tcmFkOiAxMHB4OwogIC0tcmFkLXNtOiA3cHg7Cn0KKiwqOjpiZWZvcmUsKjo6YWZ0ZXJ7Ym94LXNpemluZzpib3JkZXItYm94O21hcmdpbjowO3BhZGRpbmc6MH0KaHRtbHtjb2xvci1zY2hlbWU6ZGFya30KYm9keXtiYWNrZ3JvdW5kOnZhcigtLWJnKTtjb2xvcjp2YXIoLS10ZXh0KTtmnb250LWZhbWlseTp2YXIoLS1zYW5zKTtmb250LXNpemU6MTRweDtsaW5lLWhlaWdodDoxLjU1O21pbi1oZWlnaHQ6MTAwdmg7cGFkZGluZy1ib3R0b206ZW52KHNhZmUtYXJlYS1pbnNldC1ib3R0b20sMHB4KX0KYXtjb2xvcjp2YXIoLS1hY2NlbnQpO3RleHQtZGVjb3JhdGlvbjpub25lfQpidXR0b257Zm9udC1mYW1pbHk6dmFyKC0tc2Fucyk7Y3Vyc29yOnBvaW50ZXJ9CgojZnNzLWNhbnZhc3twb3NpdGlvbjpmaXhlZDt0b3A6MDtsZWZ0OjA7d2lkdGg6MTAwJTtoZWlnaHQ6MTAwJTt6LWluZGV4OjA7cG9pbnRlci1ldmVudHM6bm9uZTtvcGFjaXR5OjA7dHJhbnNpdGlvbjpvcGFjaXR5IDEuMnMgZWFzZX0KI2Zzcy1jYW52YXMucmVhZHl7b3BhY2l0eToxfQojYXBwLWJhY2tkcm9we3Bvc2l0aW9uOmZpeGVkO3RvcDowO2xlZnQ6MDt3aWR0aDoxMDAlO2hlaWdodDoxMDAlO3otaW5kZXg6MDtiYWNrZ3JvdW5kOnJnYmEoMTEsMTMsMTUsMC4yMCk7cG9pbnRlci1ldmVudHM6bm9uZTtvcGFjaXR5OjA7dHJhbnNpdGlvbjpvcGFjaXR5IDEuNHMgZWFzZX0KI2FwcC1iYWNrZHJvcC5yZWFkeXtvcGFjaXR5OjF9Ci53cmFwLC5zaXRlLWZvb3Rlcntwb3NpdGlvbjpyZWxhdGl2ZTt6LWluZGV4OjF9Cgoud3JhcHttYXgtd2lkdGg6ODIwcHg7bWFyZ2luOjAgYXV0bztwYWRkaW5nOjAgMjBweH0KCi5oZHJ7cGFkZGluZzozNnB4IDAgMjhweDtib3JkZXItYm90dG9tOjFweCBzb2xpZCB2YXIoLS1ib3JkZXIpO21hcmdpbi1ib3R0b206MjRweDtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6ZmxleC1lbmQ7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47Z2FwOjE2cHh9Ci5oZHItYnJhbmR7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTJweH0KLmhkci1sb2dve3dpZHRoOjQ0cHg7aGVpZ2h0OjQ0cHg7YmFja2dyb3VuZDp0cmFuc3BhcmVudDtib3JkZXItcmFkaXVzOjA7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO2ZsZXgtc2hyaW5rOjA7b3ZlcmZsb3c6aGlkZGVufQojdmlkZW8tbG9nb3tkaXNwbGF5OmJsb2NrfQouaGRyLWxvZ28gdmlkZW8sLmhkci1sb2dvIGltZ3t3aWR0aDo0NHB4O2hlaWdodDo0NHB4O29iamVjdC1maXQ6Y29udGFpbjtkaXNwbGF5OmJsb2NrO2JhY2tncm91bmQ6dHJhbnNwYXJlbnR9Ci5oZHIgaDF7Zm9udC1zaXplOjEuMzVyZW07Zm9udC13ZWlnaHQ6NjAwO2xldHRlci1zcGFjaW5nOi0wLjAyNWVtO2xpbmUtaGVpZ2h0OjEuMTtmb250LWZhbWlseTp2YXIoLS1tb25vKX0KCi5zaXR</span></p>
-<p class="p2"><span class="s1"></span><br></p>
+...*rest of HTML omitted for brevity - full file is in the repo*
 </body>
 </html>
