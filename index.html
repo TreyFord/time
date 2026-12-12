@@ -37,10 +37,461 @@
   --rad: 10px;
   --rad-sm: 7px;
 }
-...*rest of CSS omitted for brevity - full file is in the repo*
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--accent);text-decoration:none}
+button{font-family:var(--sans);cursor:pointer}
+#fss-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#fss-canvas.ready{opacity:1}
+#app-backdrop{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;background:rgba(11,13,15,0.20);pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+#app-backdrop.ready{opacity:1}
+.wrap,.site-footer{position:relative;z-index:1}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.hdr{padding:36px 0 28px;border-bottom:1px solid var(--border);margin-bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.hdr-brand{display:flex;align-items:center;gap:12px}
+.hdr-logo{width:44px;height:44px;background:transparent;border-radius:0;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+#video-logo{display:block}
+.hdr-logo video,.hdr-logo img{width:44px;height:44px;object-fit:contain;display:block;background:transparent}
+.hdr h1{font-size:1.35rem;font-weight:600;letter-spacing:-0.025em;line-height:1.1;font-family:var(--mono)}
+.site-footer{max-width:820px;margin:0 auto;padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.footer-brand{font-family:var(--mono);font-size:11px;color:#5a6888;transition:color 0.15s}
+.footer-brand:hover{color:var(--accent)}
+.footer-socials{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.footer-social{color:#5a6888;display:flex;align-items:center;transition:color 0.15s}
+.footer-social:hover{color:var(--accent)}
+.footer-social svg{display:block}
+.search-wrap{position:relative;margin-bottom:14px}
+.search-row{display:flex;align-items:center;background:var(--surface);border:1px solid var(--border-mid);border-radius:var(--rad);transition:border-color 0.15s,box-shadow 0.15s}
+.search-row:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.search-icon{padding:0 12px;color:#5a6888;flex-shrink:0;display:flex;align-items-center}
+#search{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:var(--sans);font-size:16px;padding:11px 0}
+#search::placeholder{color:#5a6888}
+.search-hint{font-size:0.7rem;color:#6070a0;padding-right:12px;white-space:nowrap;flex-shrink:0}
+.chips-wrap{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--surface);border:1px solid var(--border-mid);color:var(--text2);font-size:11px;padding:4px 10px 4px 8px;border-radius:20px;cursor:pointer;transition:background 0.1s,border-color 0.1s,color 0.1s;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.chip:hover{background:var(--surface2);border-color:var(--accent);color:var(--text)}
+.chip-flag{font-size:13px;line-height:1}
+.ac{position:absolute;top:calc(100% + 5px);left:0;right:0;background:var(--surface);border:1px solid var(--border-mid);border-radius:var(--rad);z-index:200;overflow:hidden;max-height:340px;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.6)}
+.ac.hidden{display:none}
+.ac-item{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;transition:background 0.08s}
+.ac-item:hover,.ac-item.hi{background:var(--surface2)}
+.ac-item.used{opacity:.35;pointer-events:none}
+.ac-flag{font-size:1.2rem;text-align:center;line-height:1}
+.ac-name{font-weight:500;font-size:13px}
+.ac-country{font-size:11px;color:var(--text2);margin-top:1px}
+.ac-meta{font-family:var(--mono);font-size:10px;color:var(--text3);text-align:right}
+.list-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;min-height:26px}
+.list-hdr.gone{display:none}
+.list-hdr-left{font-size:11px;color:#5a6888}
+.btn-ghost{background:transparent;border:1px solid transparent;color:var(--text2);font-size:11px;padding:3px 9px;border-radius:var(--rad-sm);transition:color 0.1s,background 0.1s,border-color 0.1s}
+.btn-ghost:hover{color:var(--red);background:rgba(248,113,113,0.08);border-color:rgba(248,113,113,0.2)}
+.city-list{display:flex;flex-direction:column;gap:5px}
+.city-row{display:grid;grid-template-columns:26px 30px 1fr auto 10px;align-items:center;gap:10px 10px;padding:12px 12px 12px 10px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--border-mid);border-radius:var(--rad);position:relative;transition:border-color 0.12s,background 0.12s,opacity 0.15s,transform 0.1s;cursor:default}
+.city-row:hover{background:var(--surface2);border-color:var(--border-mid)}
+.city-row:hover .rm-btn{opacity:1}
+.city-row:hover .drag-handle{opacity:0.5}
+.city-row.dragging{opacity:0.35;transform:scale(0.98)}
+.city-row.drag-over{border-color:var(--accent);border-style:dashed}
+.city-row.status-working{border-left-color:rgba(61,220,132,0.6)}
+.city-row.status-shoulder{border-left-color:rgba(240,165,0,0.5)}
+.city-row.status-sleeping{border-left-color:rgba(58,69,96,0.5)}
+.city-row.is-ref.status-working{border-left-color:var(--green)}
+@media(prefers-reduced-motion:reduce){.hdr-logo video{animation:none}.row-dot{transition:none}.btn-now.live::before{animation:none}}
+.overlap-bar{font-family:var(--mono);font-size:10px;color:var(--text3);margin:6px 0 0;padding:5px 10px;border-radius:var(--rad-sm);display:none;align-items:center;gap:8px}
+.overlap-bar.has{color:var(--green);background:rgba(61,220,132,0.06);border:1px solid rgba(61,220,132,0.15);display:flex;cursor:pointer;transition:background 0.1s}
+.overlap-bar.has:hover{background:rgba(61,220,132,0.12)}
+.overlap-bar.partial{color:var(--amber);background:rgba(240,165,0,0.07);border:1px solid rgba(240,165,0,0.25);display:flex;cursor:pointer;transition:background 0.1s}
+.overlap-bar.partial:hover{background:rgba(240,165,0,0.12)}
+.overlap-bar.none{color:var(--text2);background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);display:flex}
+.ol-msg{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ol-nav{display:flex;align-items:center;gap:5px;flex-shrink:0;margin-left:auto;padding-left:4px}
+.ol-nav.hidden{display:none}
+.ol-btn{background:transparent;border:1px solid currentColor;border-radius:4px;color:inherit;font-family:var(--mono);font-size:11px;padding:0 7px;line-height:18px;cursor:pointer;opacity:0.65;transition:opacity 0.1s}
+.ol-btn:hover{opacity:1}
+.ol-count{font-size:9px;opacity:0.65;white-space:nowrap;min-width:26px;text-align:center}
+.tl-wrap{margin:20px 0 0;user-select:none}
+.tl-wrap.gone{display:none}
+.tl-bar-outer{position:relative;height:32px;cursor:pointer;touch-action:none}
+.tl-bar{position:absolute;top:8px;left:0;right:0;height:16px;border-radius:8px;overflow:hidden}
+.tl-bar-inner{position:absolute;inset:0;border-radius:8px}
+.tl-scrub{position:absolute;width:20px;height:20px;top:6px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,0.5);border:2.5px solid var(--accent);transform:translateX(-50%);cursor:grab;z-index:2;transition:box-shadow 0.1s}
+.tl-scrub:active,.tl-scrub.drag{cursor:grabbing;box-shadow:0 2px 14px rgba(0,0,0,0.7)}
+.tl-tip{position:absolute;background:var(--surface2);border:1px solid var(--border-mid);border-radius:6px;padding:3px 8px;font-family:var(--mono);font-size:10px;color:var(--text);pointer-events:none;transform:translateX(-50%);top:-26px;white-space:nowrap;z-index:10;display:none}
+.tl-tip.show{display:block}
+.tl-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:#5a6888;margin-top:6px}
+.tl-labels span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+.controls{display:flex;align-items:center;gap:6px;margin:14px 0 16px}
+.controls.gone{display:none}
+.btn-ctrl{background:var(--surface);border:1px solid var(--border-mid);color:var(--text);font-family:var(--mono);font-size:12px;padding:6px 13px;border-radius:var(--rad-sm);transition:background 0.1s,border-color 0.1s}
+.btn-ctrl:hover{background:var(--surface2);border-color:rgba(255,255,255,0.2)}
+.btn-sm{padding:6px 9px;color:var(--text2);font-size:11px}
+.btn-now{font-family:var(--sans);font-size:12px;font-weight:500;min-width:60px}
+.btn-now.live{color:var(--accent);border-color:rgba(77,163,255,0.4);background:rgba(77,163,255,0.06)}
+.btn-now.live::before{content:'';display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-right:6px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+.copy-btns{display:flex;gap:6px;margin-left:auto}
+.btn-copy,.btn-copy-text{font-family:var(--sans);font-size:12px;font-weight:500}
+.btn-copy.done,.btn-copy-text.done{color:var(--accent);border-color:rgba(77,163,255,0.4);background:rgba(77,163,255,0.06)}
+.legend{display:flex;gap:14px;font-size:10.5px;color:#8090a8;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.legend.gone{display:none}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.leg-keys{margin-left:auto;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.kbd-group{display:inline-flex;align-items:center;gap:3px;color:#8090a8;font-size:10px}
+.kbd-sep{color:var(--text3);margin:0 1px;opacity:0.5}
+.leg-keys kbd{display:inline-block;padding:1px 5px;background:rgba(180,210,255,0.07);border:1px solid rgba(180,210,255,0.18);border-bottom-width:2px;border-radius:4px;font-family:var(--mono);font-size:9px;color:#b8cce8;box-shadow:none;line-height:1.5;white-space:nowrap}
+.empty{text-align:center;padding:48px 20px 32px}
+.empty-globe{font-size:36px;margin-bottom:12px;opacity:0.55}
+.empty-title{font-size:15px;font-weight:600;color:#c8d8f0;margin-bottom:5px;text-shadow:0 1px 6px rgba(0,0,0,0.6)}
+.empty-sub{font-size:12px;color:#8090b0;margin-bottom:20px;text-shadow:0 1px 4px rgba(0,0,0,0.5)}
+@media(hover:none){.tl-scrub{width:28px;height:28px;top:2px}.rm-btn{opacity:1;width:36px;height:36px;top:4px;right:4px;font-size:18px}.city-row:hover .rm-btn{opacity:1}.chip{padding:7px 13px 7px 10px;font-size:12px}.chip-flag{font-size:15px}.btn-ctrl{padding:10px 14px;font-size:13px}.ac-item{padding:12px 14px}}
+@media(max-width:600px){.wrap{padding:0 14px}.hdr{padding:18px 0 14px;flex-direction:row;align-items:center;gap:0}.search-hint{display:none}.chips-wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;gap:7px;scrollbar-width:none;margin-bottom:12px}.chips-wrap::-webkit-scrollbar{display:none}.chip{flex-shrink:0}.ac{max-height:220px}.city-row{display:grid;grid-template-columns:30px 1fr 34px;grid-template-rows:auto auto;grid-template-areas:"flag meta actions""time time time";gap:8px 8px;padding:11px 10px 10px}.drag-handle{display:none}.row-flag{grid-area:flag;font-size:1.5rem}.row-meta{grid-area:meta;min-width:0}.row-dot{grid-area:actions;align-self:start;justify-self:center;margin-top:6px;width:8px;height:8px}.rm-btn{position:static;grid-area:actions;opacity:1;width:32px;height:32px;font-size:18px;align-self:end;justify-self:center;margin-bottom:2px;top:auto;right:auto}.row-time-block{grid-area:time;min-width:0;text-align:left;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--border);padding-top:8px;row-time-block::before{display:none}.time-inp{font-size:1.15rem;width:auto;flex-shrink:0;text-align:left;padding:4px 6px;border-bottom-color:var(--border-mid)}.date-inp{font-size:16px;width:auto;flex:1;text-align:left;margin-top:0;padding:4px 6px;border-bottom-color:var(--border-mid);color:var(--text2)}.legend{gap:10px;margin-bottom:16px;font-size:10px}.leg-keys{display:none}.overlap-bar{font-size:11px;padding:7px 10px;flex-wrap:wrap;gap:6px}.ol-msg{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;flex-basis:100%}.ol-nav{margin-left:0;padding-left:0;width:100%;justify-content:flex-end}.site-footer{padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px))}.footer-brand{font-size:10px}}
 </style>
 </head>
 <body>
-...*rest of HTML omitted for brevity - full file is in the repo*
+<canvas id="fss-canvas" aria-hidden="true"></canvas>
+<div id="app-backdrop" aria-hidden="true"></div>
+<div class="wrap" role="main">
+  <header class="hdr">
+    <div class="hdr-brand">
+      <a href="https://asktrey.com" target="_blank" rel="noopener" class="hdr-logo" title="asktrey.com">
+        <img src="logo-a.svg" width="44" height="44" alt="time.asktrey.com logo">
+      </a>
+      <h1>Time Planner</h1>
+    </div>
+  </header>
+  <div class="search-wrap" id="search-wrap-el" role="search">
+    <div class="search-row">
+      <span class="search-icon">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M9.5 9.5L12.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <input id="search" type="text" placeholder="Add a city or time zone..." autocomplete="off" spellcheck="false">
+      <span class="search-hint">up to 12</span>
+    </div>
+    <div class="ac hidden" id="ac"></div>
+  </div>
+  <div class="chips-wrap" id="chips-wrap">
+    <button class="chip" data-tz="America/Chicago" data-n="Austin" data-cc="US"><span class="chip-flag">🇺🇸</span>Austin</button>
+    <button class="chip" data-tz="America/New_York" data-n="New York" data-cc="US"><span class="chip-flag">🇺🇸</span>NYC</button>
+    <button class="chip" data-tz="America/Los_Angeles" data-n="San Francisco" data-cc="US"><span class="chip-flag">🇺🇸</span>SFO</button>
+    <button class="chip" data-tz="Europe/London" data-n="London" data-cc="GB"><span class="chip-flag">🇬🇧</span>London</button>
+    <button class="chip" data-tz="Australia/Brisbane" data-n="Gold Coast" data-cc="AU"><span class="chip-flag">🇦🇺</span>Gold Coast</button>
+    <button class="chip" data-tz="Australia/Sydney" data-n="Sydney" data-cc="AU"><span class="chip-flag">🇦🇺</span>Sydney</button>
+    <button class="chip" data-tz="Asia/Singapore" data-n="Singapore" data-cc="SG"><span class="chip-flag">🇸🇬</span>Singapore</button>
+    <button class="chip" data-tz="Asia/Tokyo" data-n="Tokyo" data-cc="JP"><span class="chip-flag">🇯🇵</span>Tokyo</button>
+    <button class="chip" data-tz="Asia/Dubai" data-n="Dubai" data-cc="AE"><span class="chip-flag">🇦🇪</span>Dubai</button>
+    <button class="chip" data-tz="Europe/Berlin" data-n="Berlin" data-cc="DE"><span class="chip-flag">🇩🇪</span>Berlin</button>
+    <button class="chip" data-tz="America/Toronto" data-n="Toronto" data-cc="CA"><span class="chip-flag">🇨🇦</span>Toronto</button>
+    <button class="chip" data-tz="Pacific/Auckland" data-n="Auckland" data-cc="NZ"><span class="chip-flag">🇳🇿</span>Auckland</button>
+  </div>
+  <div class="list-hdr gone" id="list-hdr">
+    <span class="list-hdr-left" id="city-count"></span>
+    <button class="btn-ghost" id="btn-clear">Remove all</button>
+  </div>
+  <div class="city-list" id="city-list"></div>
+  <!-- Schedule Section -->
+  <div class="schedule-section" id="schedule-section" style="margin:16px 0 0 0;display:none;">
+    <div class="hdr" style="padding:12px 0 8px;border-bottom:1px solid var(--border);margin-bottom:8px;">
+      <h2 style="font-size:1rem;font-weight:600;color:var(--text);">Schedule a meeting</h2>
+      <button class="btn-ghost" id="schedule-close" style="float:right;font-size:11px;padding:4px 8px;">×</button>
+    </div>
+    <div class="ol-msg" id="schedule-msg" style="font-size:12px;color:var(--text2);min-height:36px;">Select an overlap window to see available slots</div>
+    <div class="ol-nav" style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;">
+      <button class="ol-btn" id="schedule-prev" title="Previous window">&lt;</button>
+      <span class="ol-count" id="schedule-count"></span>
+      <button class="ol-btn" id="schedule-next" title="Next window">&gt;</button>
+    </div>
+    <div class="overlap-bar" id="schedule-bar" style="margin:8px 0;flex-wrap:wrap;gap:6px;"></div>
+    <div class="controls" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--border);">
+      <button class="btn-ctrl" id="schedule-today" title="Jump to now">Today at now</button>
+      <button class="btn-ctrl btn-sm" id="schedule-copy-link" title="Copy booking link">Copy link</button>
+    </div>
+  </div>
+  <div class="overlap-bar" id="overlap-bar" aria-live="polite" aria-atomic="true">
+    <span class="ol-msg" id="ol-msg"></span>
+    <span class="ol-nav hidden" id="ol-nav">
+      <button class="ol-btn" id="ol-prev" title="Previous window">&lt;</button>
+      <span class="ol-count" id="ol-count"></span>
+      <button class="ol-btn" id="ol-next" title="Next window">›</button>
+    </span>
+  </div>
+  <div class="tl-wrap gone" id="tl-wrap">
+    <div class="tl-bar-outer" id="tl-bar-outer">
+      <div class="tl-bar" id="tl-bar">
+        <div class="tl-bar-inner" id="tl-bar-inner"></div>
+      </div>
+      <div class="tl-scrub" id="tl-scrub"></div>
+      <div class="tl-tip" id="tl-tip"></div>
+    </div>
+    <div class="tl-labels">
+      <span id="tl-lbl-l"></span>
+      <span id="tl-lbl-r"></span>
+    </div>
+  </div>
+  <div class="controls gone" id="controls">
+    <button class="btn-ctrl" id="btn-prev-h" title="-1 hour [left arrow]">-1h</button>
+    <button class="btn-ctrl btn-sm" id="btn-prev-m" title="-15 min [Shift+left arrow]">-15m</button>
+    <button class="btn-ctrl btn-now" id="btn-now" title="Jump to current time [N]">Now</button>
+    <button class="btn-ctrl btn-sm" id="btn-next-m" title="+15 min [Shift+right arrow]">+15m</button>
+    <button class="btn-ctrl" id="btn-next-h" title="+1 hour [right arrow]">+1h</button>
+    <div class="copy-btns">
+      <button class="btn-ctrl btn-copy" id="btn-copy" title="Copy shareable link">Copy link</button>
+      <button class="btn-ctrl btn-copy-text" id="btn-copy-text" title="Copy plain-text summary for Slack / email">Copy text</button>
+    </div>
+  </div>
+  <div class="legend gone" id="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div>Working</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div>Shoulder</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--text3)"></div>Sleeping</div>
+    <div class="leg-item leg-keys">
+      <span class="kbd-group"><kbd>&larr;</kbd><kbd>&rarr;</kbd> ±1h</span>
+      <span class="kbd-sep">·</span>
+      <span class="kbd-group"><kbd>Shift</kbd>+<kbd>&larr;&rarr;</kbd> ±15m</span>
+      <span class="kbd-sep">·</span>
+      <span class="kbd-group"><kbd>/</kbd> search</span>
+      <span class="kbd-sep">·</span>
+      <span class="kbd-group"><kbd>N</kbd> now</span>
+      <span class="kbd-sep">·</span>
+      <span class="kbd-group"><kbd>C</kbd> copy</span>
+    </div>
+  </div>
+  <div class="empty" id="empty">
+    <div class="empty-globe">🌍</div>
+    <div class="empty-title">No locations added</div>
+    <div class="empty-sub">Search above or pick a quick-add</div>
+  </div>
+</div>
+<footer class="site-footer" role="contentinfo">
+  <a href="https://asktrey.com" target="_blank" rel="noopener" class="footer-brand">asktrey.com</a>
+  <div class="footer-socials">
+    <a href="https://twitter.com/treyford" target="_blank" rel="noopener" class="footer-social" title="Twitter / X @treyford">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-label="Twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/treyford" target="_blank" rel="noopener" class="footer-social" title="LinkedIn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-label="LinkedIn"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+  </div>
+</footer>
+<script>
+const DB = [
+  {n:"Honolulu",c:"United States",cc:"US",tz:"Pacific/Honolulu",p:350964},
+  {n:"Pago Pago",c:"American Samoa",cc:"AS",tz:"Pacific/Pago_Pago",p:48946},
+  {n:"Anchorage",c:"United States",cc:"US",tz:"America/Anchorage",p:291538},
+  {n:"Los Angeles",c:"United States",cc:"US",tz:"America/Los_Angeles",p:3979576},
+  {n:"San Francisco",c:"United States",cc:"US",tz:"America/Los_Angeles",p:881549},
+  {n:"San Jose",c:"United States",cc:"US",tz:"America/Los_Angeles",p:1021795},
+  {n:"Seattle",c:"United States",cc:"US",tz:"America/Los_Angeles",p:753675},
+  {n:"Portland",c:"United States",cc:"US",tz:"America/Los_Angeles",p:652503},
+  {n:"Las Vegas",c:"United States",cc:"US",tz:"America/Los_Angeles",p:641903},
+  {n:"Vancouver",c:"Canada",cc:"CA",tz:"America/Vancouver",p:675218},
+  {n:"Phoenix",c:"United States",cc:"US",tz:"America/Phoenix",p:1608139},
+  {n:"Tucson",c:"United States",cc:"US",tz:"America/Phoenix",p:542629},
+  {n:"Denver",c:"United States",cc:"US",tz:"America/Denver",p:705576},
+  {n:"Calgary",c:"Canada",cc:"CA",tz:"America/Edmonton",p:1336000},
+  {n:"Edmonton",c:"Canada",cc:"CA",tz:"America/Edmonton",p:981280},
+  {n:"Salt Lake City",c:"United States",cc:"US",tz:"America/Denver",p:199723},
+  {n:"Chicago",c:"United States",cc:"US",tz:"America/Chicago",p:2696555},
+  {n:"Dallas",c:"United States",cc:"US",tz:"America/Chicago",p:1343573},
+  {n:"Austin",c:"United States",cc:"US",tz:"America/Chicago",p:978908},
+  {n:"Houston",c:"United States",cc:"US",tz:"America/Chicago",p:2304580},
+  {n:"San Antonio",c:"United States",cc:"US",tz:"America/Chicago",p:1434625},
+  {n:"Minneapolis",c:"United States",cc:"US",tz:"America/Chicago",p:429606},
+  {n:"Winnipeg",c:"Canada",cc:"CA",tz:"America/Winnipeg",p:778489},
+  {n:"Mexico City",c:"Mexico",cc:"MX",tz:"America/Mexico_City",p:8918653},
+  {n:"Guadalajara",c:"Mexico",cc:"MX",tz:"America/Mexico_City",p:1495189},
+  {n:"Monterrey",c:"Mexico",cc:"MX",tz:"America/Monterrey",p:1135550},
+  {n:"Guatemala City",c:"Guatemala",cc:"GT",tz:"America/Guatemala",p:994938},
+  {n:"New York",c:"United States",cc:"US",tz:"America/New_York",p:8336817},
+  {n:"Toronto",c:"Canada",cc:"CA",tz:"America/Toronto",p:2731571},
+  {n:"Miami",c:"United States",cc:"US",tz:"America/New_York",p:442241},
+  {n:"Washington DC",c:"United States",cc:"US",tz:"America/New_York",p:705749},
+  {n:"Boston",c:"United States",cc:"US",tz:"America/New_York",p:675647},
+  {n:"Manchester",c:"United States",cc:"US",tz:"America/New_York",p:115644},
+  {n:"Atlanta",c:"United States",cc:"US",tz:"America/New_York",p:498715},
+  {n:"Philadelphia",c:"United States",cc:"US",tz:"America/New_York",p:1584064},
+  {n:"Detroit",c:"United States",cc:"US",tz:"America/Detroit",p:639111},
+  {n:"Montreal",c:"Canada",cc:"CA",tz:"America/Toronto",p:1780000},
+  {n:"Ottawa",c:"Canada",cc:"CA",tz:"America/Toronto",p:1017449},
+  {n:"Havana",c:"Cuba",cc:"CU",tz:"America/Havana",p:2141993},
+  {n:"Kingston",c:"Jamaica",cc:"JM",tz:"America/Jamaica",p:662426},
+  {n:"Port-au-Prince",c:"Haiti",cc:"HT",tz:"America/Port-au-Prince",p:2618894},
+  {n:"Santo Domingo",c:"Dominican Republic",cc:"DO",tz:"America/Santo_Domingo",p:2201941},
+  {n:"San Juan",c:"Puerto Rico",cc:"PR",tz:"America/Puerto_Rico",p:342259},
+  {n:"Halifax",c:"Canada",cc:"CA",tz:"America/Halifax",p:403131},
+  {n:"Bogota",c:"Colombia",cc:"CO",tz:"America/Bogota",p:7413689},
+  {n:"Lima",c:"Peru",cc:"PE",tz:"America/Lima",p:8852000},
+  {n:"Quito",c:"Ecuador",cc:"EC",tz:"America/Guayaquil",p:1619146},
+  {n:"Caracas",c:"Venezuela",cc:"VE",tz:"America/Caracas",p:2900000},
+  {n:"Manaus",c:"Brazil",cc:"BR",tz:"America/Manaus",p:2182763},
+  {n:"La Paz",c:"Bolivia",cc:"BO",tz:"America/La_Paz",p:2281210},
+  {n:"Asuncion",c:"Paraguay",cc:"PY",tz:"America/Asuncion",p:524190},
+  {n:"Santiago",c:"Chile",cc:"CL",tz:"America/Santiago",p:6310000},
+  {n:"Buenos Aires",c:"Argentina",cc:"AR",tz:"America/Argentina/Buenos_Aires",p:13076300},
+  {n:"Sao Paulo",c:"Brazil",cc:"BR",tz:"America/Sao_Paulo",p:12325232},
+  {n:"Rio de Janeiro",c:"Brazil",cc:"BR",tz:"America/Sao_Paulo",p:6747815},
+  {n:"Brasilia",c:"Brazil",cc:"BR",tz:"America/Sao_Paulo",p:2817068},
+  {n:"Montevideo",c:"Uruguay",cc:"UY",tz:"America/Montevideo",p:1305082},
+  {n:"Recife",c:"Brazil",cc:"BR",tz:"America/Recife",p:1616961},
+  {n:"Fortaleza",c:"Brazil",cc:"BR",tz:"America/Fortaleza",p:2669342},
+  {n:"Lisbon",c:"Portugal",cc:"PT",tz:"Europe/Lisbon",p:505526},
+  {n:"London",c:"United Kingdom",cc:"GB",tz:"Europe/London",p:8961989},
+  {n:"Birmingham",c:"United Kingdom",cc:"GB",tz:"Europe/London",p:1141816},
+  {n:"Manchester",c:"United Kingdom",cc:"GB",tz:"Europe/London",p:553230},
+  {n:"Dublin",c:"Ireland",cc:"IE",tz:"Europe/Dublin",p:1173179},
+  {n:"Reykjavik",c:"Iceland",cc:"IS",tz:"Atlantic/Reykjavik",p:128793},
+  {n:"Paris",c:"France",cc:"FR",tz:"Europe/Paris",p:2140526},
+  {n:"Lyon",c:"France",cc:"FR",tz:"Europe/Paris",p:513275},
+  {n:"Marseille",c:"France",cc:"FR",tz:"Europe/Paris",p:861635},
+  {n:"Amsterdam",c:"Netherlands",cc:"NL",tz:"Europe/Amsterdam",p:872680},
+  {n:"Brussels",c:"Belgium",cc:"BE",tz:"Europe/Brussels",p:1208542},
+  {n:"Luxembourg",c:"Luxembourg",cc:"LU",tz:"Europe/Luxembourg",p:124528},
+  {n:"Zurich",c:"Switzerland",cc:"CH",tz:"Europe/Zurich",p:402762},
+  {n:"Geneva",c:"Switzerland",cc:"CH",tz:"Europe/Zurich",p:201818},
+  {n:"Berlin",c:"Germany",cc:"DE",tz:"Europe/Berlin",p:3769495},
+  {n:"Frankfurt",c:"Germany",cc:"DE",tz:"Europe/Berlin",p:773068},
+  {n:"Munich",c:"Germany",cc:"DE",tz:"Europe/Berlin",p:1472000},
+  {n:"Hamburg",c:"Germany",cc:"DE",tz:"Europe/Berlin",p:1899160},
+  {n:"Cologne",c:"Germany",cc:"DE",tz:"Europe/Berlin",p:1007119},
+  {n:"Madrid",c:"Spain",cc:"ES",tz:"Europe/Madrid",p:3223334},
+  {n:"Barcelona",c:"Spain",cc:"ES",tz:"Europe/Madrid",p:1636762},
+  {n:"Valencia",c:"Spain",cc:"ES",tz:"Europe/Madrid",p:800666},
+  {n:"Rome",c:"Italy",cc:"IT",tz:"Europe/Rome",p:4342212},
+  {n:"Milan",c:"Italy",cc:"IT",tz:"Europe/Rome",p:1378689},
+  {n:"Naples",c:"Italy",cc:"IT",tz:"Europe/Rome",p:967069},
+  {n:"Vienna",c:"Austria",cc:"AT",tz:"Europe/Vienna",p:1911191},
+  {n:"Warsaw",c:"Poland",cc:"PL",tz:"Europe/Warsaw",p:1793579},
+  {n:"Krakow",c:"Poland",cc:"PL",tz:"Europe/Warsaw",p:779115},
+  {n:"Prague",c:"Czech Republic",cc:"CZ",tz:"Europe/Prague",p:1309000},
+  {n:"Budapest",c:"Hungary",cc:"HU",tz:"Europe/Budapest",p:1752286},
+  {n:"Stockholm",c:"Sweden",cc:"SE",tz:"Europe/Stockholm",p:975551},
+  {n:"Gothenburg",c:"Sweden",cc:"SE",tz:"Europe/Stockholm",p:579281},
+  {n:"Oslo",c:"Norway",cc:"NO",tz:"Europe/Oslo",p:681067},
+  {n:"Copenhagen",c:"Denmark",cc:"DK",tz:"Europe/Copenhagen",p:794128},
+  {n:"Helsinki",c:"Finland",cc:"FI",tz:"Europe/Helsinki",p:653835},
+  {n:"Riga",c:"Latvia",cc:"LV",tz:"Europe/Riga",p:627487},
+  {n:"Vilnius",c:"Lithuania",cc:"LT",tz:"Europe/Vilnius",p:580020},
+  {n:"Tallinn",c:"Estonia",cc:"EE",tz:"Europe/Tallinn",p:437619},
+  {n:"Athens",c:"Greece",cc:"GR",tz:"Europe/Athens",p:664046},
+  {n:"Thessaloniki",c:"Greece",cc:"GR",tz:"Europe/Athens",p:325182},
+  {n:"Sofia",c:"Bulgaria",cc:"BG",tz:"Europe/Sofia",p:1241675},
+  {n:"Kyiv",c:"Ukraine",cc:"UA",tz:"Europe/Kiev",p:2962180},
+  {n:"Bucharest",c:"Romania",cc:"RO",tz:"Europe/Bucharest",p:1821000},
+  {n:"Belgrade",c:"Serbia",cc:"RS",tz:"Europe/Belgrade",p:1688667},
+  {n:"Zagreb",c:"Croatia",cc:"HR",tz:"Europe/Zagreb",p:806341},
+  {n:"Ljubljana",c:"Slovenia",cc:"SI",tz:"Europe/Ljubljana",p:286745},
+  {n:"Bratislava",c:"Slovakia",cc:"SK",tz:"Europe/Bratislava",p:475503},
+  {n:"Moscow",c:"Russia",cc:"RU",tz:"Europe/Moscow",p:12506468},
+  {n:"St Petersburg",c:"Russia",cc:"RU",tz:"Europe/Moscow",p:5384342},
+  {n:"Minsk",c:"Belarus",cc:"BY",tz:"Europe/Minsk",p:1982444},
+  {n:"Nicosia",c:"Cyprus",cc:"CY",tz:"Asia/Nicosia",p:330000},
+  {n:"Istanbul",c:"Turkey",cc:"TR",tz:"Europe/Istanbul",p:15029231},
+  {n:"Ankara",c:"Turkey",cc:"TR",tz:"Europe/Istanbul",p:5663322},
+  {n:"Cairo",c:"Egypt",cc:"EG",tz:"Africa/Cairo",p:9500000},
+  {n:"Alexandria",c:"Egypt",cc:"EG",tz:"Africa/Cairo",p:5200000},
+  {n:"Amman",c:"Jordan",cc:"JO",tz:"Asia/Amman",p:1036330},
+  {n:"Beirut",c:"Lebanon",cc:"LB",tz:"Asia/Beirut",p:2424000},
+  {n:"Tel Aviv",c:"Israel",cc:"IL",tz:"Asia/Jerusalem",p:460613},
+  {n:"Jerusalem",c:"Israel",cc:"IL",tz:"Asia/Jerusalem",p:919438},
+  {n:"Riyadh",c:"Saudi Arabia",cc:"SA",tz:"Asia/Riyadh",p:7676654},
+  {n:"Jeddah",c:"Saudi Arabia",cc:"SA",tz:"Asia/Riyadh",p:4697000},
+  {n:"Kuwait City",c:"Kuwait",cc:"KW",tz:"Asia/Kuwait",p:3114000},
+  {n:"Manama",c:"Bahrain",cc:"BH",tz:"Asia/Bahrain",p:411743},
+  {n:"Doha",c:"Qatar",cc:"QA",tz:"Asia/Qatar",p:1965000},
+  {n:"Dubai",c:"UAE",cc:"AE",tz:"Asia/Dubai",p:3331420},
+  {n:"Abu Dhabi",c:"UAE",cc:"AE",tz:"Asia/Dubai",p:1482816},
+  {n:"Muscat",c:"Oman",cc:"OM",tz:"Asia/Muscat",p:1590000},
+  {n:"Baghdad",c:"Iraq",cc:"IQ",tz:"Asia/Baghdad",p:7180889},
+  {n:"Tehran",c:"Iran",cc:"IR",tz:"Asia/Tehran",p:9259009},
+  {n:"Kabul",c:"Afghanistan",cc:"AF",tz:"Asia/Kabul",p:4114646},
+  {n:"Nairobi",c:"Kenya",cc:"KE",tz:"Africa/Nairobi",p:4397073},
+  {n:"Addis Ababa",c:"Ethiopia",cc:"ET",tz:"Africa/Addis_Ababa",p:3041002},
+  {n:"Dar es Salaam",c:"Tanzania",cc:"TZ",tz:"Africa/Dar_es_Salaam",p:4364541},
+  {n:"Khartoum",c:"Sudan",cc:"SD",tz:"Africa/Khartoum",p:5534000},
+  {n:"Johannesburg",c:"South Africa",cc:"ZA",tz:"Africa/Johannesburg",p:5635127},
+  {n:"Cape Town",c:"South Africa",cc:"ZA",tz:"Africa/Johannesburg",p:4618000},
+  {n:"Durban",c:"South Africa",cc:"ZA",tz:"Africa/Johannesburg",p:3720000},
+  {n:"Casablanca",c:"Morocco",cc:"MA",tz:"Africa/Casablanca",p:3752000},
+  {n:"Tunis",c:"Tunisia",cc:"TN",tz:"Africa/Tunis",p:1056247},
+  {n:"Algiers",c:"Algeria",cc:"DZ",tz:"Africa/Algiers",p:2693000},
+  {n:"Tripoli",c:"Libya",cc:"LY",tz:"Africa/Tripoli",p:1126000},
+  {n:"Lagos",c:"Nigeria",cc:"NG",tz:"Africa/Lagos",p:14862000},
+  {n:"Accra",c:"Ghana",cc:"GH",tz:"Africa/Accra",p:2291352},
+  {n:"Dakar",c:"Senegal",cc:"SN",tz:"Africa/Dakar",p:3732000},
+  {n:"Abidjan",c:"Ivory Coast",cc:"CI",tz:"Africa/Abidjan",p:5068858},
+  {n:"Kinshasa",c:"DR Congo",cc:"CD",tz:"Africa/Kinshasa",p:14342439},
+  {n:"Luanda",c:"Angola",cc:"AO",tz:"Africa/Luanda",p:8329000},
+  {n:"Harare",c:"Zimbabwe",cc:"ZW",tz:"Africa/Harare",p:1606000},
+  {n:"Lusaka",c:"Zambia",cc:"ZM",tz:"Africa/Lusaka",p:2179400},
+  {n:"Antananarivo",c:"Madagascar",cc:"MG",tz:"Indian/Antananarivo",p:1275207},
+  {n:"Karachi",c:"Pakistan",cc:"PK",tz:"Asia/Karachi",p:14910352},
+  {n:"Islamabad",c:"Pakistan",cc:"PK",tz:"Asia/Karachi",p:1014825},
+  {n:"Lahore",c:"Pakistan",cc:"PK",tz:"Asia/Karachi",p:11318745},
+  {n:"Tashkent",c:"Uzbekistan",cc:"UZ",tz:"Asia/Tashkent",p:2405900},
+  {n:"Almaty",c:"Kazakhstan",cc:"KZ",tz:"Asia/Almaty",p:1854000},
+  {n:"Astana",c:"Kazakhstan",cc:"KZ",tz:"Asia/Almaty",p:1078000},
+  {n:"Mumbai",c:"India",cc:"IN",tz:"Asia/Kolkata",p:20667656},
+  {n:"New Delhi",c:"India",cc:"IN",tz:"Asia/Kolkata",p:32226000},
+  {n:"Bengaluru",c:"India",cc:"IN",tz:"Asia/Kolkata",p:12476000},
+  {n:"Kolkata",c:"India",cc:"IN",tz:"Asia/Kolkata",p:14850000},
+  {n:"Chennai",c:"India",cc:"IN",tz:"Asia/Kolkata",p:7088000},
+  {n:"Hyderabad",c:"India",cc:"IN",tz:"Asia/Kolkata",p:6809970},
+  {n:"Pune",c:"India",cc:"IN",tz:"Asia/Kolkata",p:3124458},
+  {n:"Ahmedabad",c:"India",cc:"IN",tz:"Asia/Kolkata",p:5570585},
+  {n:"Colombo",c:"Sri Lanka",cc:"LK",tz:"Asia/Colombo",p:752993},
+  {n:"Kathmandu",c:Nepal",cc:"NP",tz:"Asia/Kathmandu",p:1442271},
+  {n:"Dhaka",c:"Bangladesh",cc:"BD",tz:"Asia/Dhaka",p:22477904},
+  {n:"Chittagong",c:"Bangladesh",cc:"BD",tz:"Asia/Dhaka",p:2990000},
+  {n:"Yangon",c:"Myanmar",cc:"MM",tz:"Asia/Rangoon",p:5160000},
+  {n:"Bangkok",c:"Thailand",cc:"TH",tz:"Asia/Bangkok",p:10156000},
+  {n:"Chiang Mai",c:"Thailand",cc:"TH",tz:"Asia/Bangkok",p:131091},
+  {n:"Phnom Penh",c:"Cambodia",cc:"KH",tz:"Asia/Phnom_Penh",p:1501725},
+  {n:"Vientiane",c:"Laos",cc:"LA",tz:"Asia/Vientiane",p:683000},
+  {n:"Ho Chi Minh City",c:"Vietnam",cc:"VN",tz:"Asia/Ho_Chi_Minh",p:8993082},
+  {n:"Hanoi",c:"Vietnam",cc:"VN",tz:"Asia/Ho_Chi_Minh",p:8246600},
+  {n:"Da Nang",c:"Vietnam",cc:"VN",tz:"Asia/Ho_Chi_Minh",p:1068000},
+  {n:"Jakarta",c:"Indonesia",cc:"ID",tz:"Asia/Jakarta",p:10562088},
+  {n:"Surabaya",c:"Indonesia",cc:"ID",tz:"Asia/Jakarta",p:2925000},
+  {n:"Medan",c:"Indonesia",cc:"ID",tz:"Asia/Jakarta",p:2097610},
+  {n:"Makassar",c:"Indonesia",cc:"ID",tz:"Asia/Makassar",p:1339374},
+  {n:"Bali (Denpasar)",c:"Indonesia",cc:"ID",tz:"Asia/Makassar",p:925000},
+  {n:"Kuala Lumpur",c:"Malaysia",cc:"MY",tz:"Asia/Kuala_Lumpur",p:1768000},
+  {n:"Singapore",c:"Singapore",cc:"SG",tz:"Asia/Singapore",p:5850342},
+  {n:"Bandar Seri Begawan",c:"Brunei",cc:"BN",tz:"Asia/Brunei",p:100700},
+  {n:"Perth",c:"Australia",cc:"AU",tz:"Australia/Perth",p:2059484},
+  {n:"Darwin",c:"Australia",cc:"AU",tz:"Australia/Darwin",p:148564},
+  {n:"Alice Springs",c:"Australia",cc:"AU",tz:"Australia/Darwin",p:28000},
+  {n:"Adelaide",c:"Australia",cc:"AU",tz:"Australia/Adelaide",p:1402393},
+  {n:"Brisbane",c:"Australia",cc:"AU",tz:"Australia/Brisbane",p:2514184},
+  {n:"Gold Coast",c:"Australia",cc:"AU",tz:"Australia/Brisbane",p:679127},
+  {n:"Townsville",c:"Australia",cc:"AU",tz:"Australia/Brisbane",p:180840},
+  {n:"Cairns",c:"Australia",cc:"AU",tz:"Australia/Brisbane",p:150041},
+  {n:"Sydney",c:"Australia",cc:"AU",tz:"Australia/Sydney",p:5312000},
+  {n:"Canberra",c:"Australia",cc:"AU",tz:"Australia/Sydney",p:457000},
+  {n:"Wollongong",c:"Australia",cc:"AU",tz:"Australia/Sydney",p:302739},
+  {n:"Newcastle",c:"Australia",cc:"AU",tz:"Australia/Sydney",p:308308},
+  {n:"Melbourne",c:"Australia",cc:"AU",tz:"Australia/Melbourne",p:5078193},
+  {n:"Geelong",c:"Australia",cc:"AU",tz:"Australia/Melbourne",p:279000},
+  {n:"Hobart",c:"Australia",cc:"AU",tz:"Australia/Hobart",p:245000},
+  {n:"Auckland",c:"New Zealand",cc:"NZ",tz:"Pacific/Auckland",p:1657200},
+  {n:"Wellington",c:"New Zealand",cc:"NZ",tz:"Pacific/Auckland",p:215300},
+  {n:"Christchurch",c:"New Zealand",cc:"NZ",tz:"Pacific/Auckland",p:404500},
+  {n:"Suva",c:"Fiji",cc:"FJ",tz:"Pacific/Fiji",p:93970},
+  {n:"Nuku'alofa",c:"Tonga",cc:"TO",tz:"Pacific/Tongatapu",p:23658},
+  {n:"Port Vila",c:"Vanuatu",cc:"VU",tz:"Pacific/Efate",p:51437},
+  {n:"Honiara",c:"Solomon Islands",cc:"SB",tz:"Pacific/Guadalcanal",p:84520},
+  {n:"Noumea",c:"New Caledonia",cc:"NC",tz:"Pacific/Noumea",p:94285},
+  {n:"Port Moresby",c:"Papua New Guinea",cc:"PG",tz:"Pacific/Port_Moresby",p:364125},
+];
+const S={zones:[],refMs:Date.now(),isLive:true,acRes:[],acIdx:-1};
+let winStart=null,liveTimer=null,isDrag=false;
+const WIN_MS=72*3600000;
+function flag(cc){if(!cc||cc.length!==2)return'🌐';return[...cc.toUpperCase()].map(c=>String.fromCodePoint(0x1F1E6+c.charCodeAt(0)-65)).join('')}
+function localParts(tz,ms){if(!_fmtCache[tz])_fmtCache[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const pts=_fmtCache[tz].formatToParts(new Date(ms));const p={};pts.forEach(({type,value})=>{p[type]=parseInt(value)});if(p.hour===24)p.hour=0;return p}
+function offsetMins(tz,ms){const p=localParts(tz,ms);return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-ms)/60000)}function fmtOffset(m){const s=m>=0?'+':'-';const a=Math.abs(m);const h=Math.floor(a/60),mn=a%60;return`UTC${s}${h}${mn?':'+String(mn).padStart(2,'0'):''}}function tzAbbr(tz,ms){try{const pts=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(new Date(ms));return(pts.find(p=>p.type==='timeZoneName')||{}).value||''}catch{return''} }const DEF_H0=8*60,DEF_H1=17*60;function minsToTime(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}function timeToMins(s){const[h,m]=s.split(':').map(Number);return h*60+(m||0)}function workStatus(z,ms){const tz=typeof z==='string'?z:z.tz;const h0=z.h0??DEF_H0,h1=z.h1??DEF_H1;const p=localParts(tz,ms);const totalMins=p.hour*60+p.minute;if(totalMins>=h0&&totalMins<h1)return'working';const shoulder=60;if(totalMins>=h0-shoulder&&totalMins<h0)return'shoulder';if(totalMins>=h1&&totalMins<h1+shoulder)return'shoulder';return'sleeping'}function weekendDay(tz,ms){const p=localParts(tz,ms);const dow=new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay();if(dow===6)return'SAT';if(dow===0)return'SUN';return null}const _holCache={};const _holFlight=new Set();async function fetchHolidays(cc,year){const key=cc+'-'+year;if(key in _holCache||_holFlight.has(key))return;_holFlight.add(key);try{const res=await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/${cc}`);if(!res.ok){_holCache[key]=null;return}const data=await res.json();const map=new Map();data.forEach(h=>{if(h.global!==false)map.set(h.date,h.localName||h.name)});_holCache[key]=map;if(S.zones.length)render()}catch{_holCache[key]=null}finally{_holFlight.delete(key)}}function getHoliday(cc,dateStr){const year=dateStr.slice(0,4);const key=cc+'-'+year;if(!(key in _holCache))fetchHolidays(cc,parseInt(year,10));const map=_holCache[key];return(map&&map.get(dateStr))||null}function truncHol(name,max=22){return name.length>max?name.slice(0,max-1)+'…':name}function hourColor(h){if(h>=9&&h<17)return'#3ddc84';if((h>=7&&h<9)||(h>=17&&h<20))return'#f0a500';if(h>=20)return'#a0440a';return'#0e1118'}function relOffset(refTz,thisTz,ms){const diff=offsetMins(thisTz,ms)-offsetMins(refTz,ms);if(!diff)return'same time';const s=diff>0?'+':'-';const a=Math.abs(diff);const h=Math.floor(a/60),m=a%60;return`${s}${h}${m?':'+String(m).padStart(2,'0'):''}h ${diff>0?'ahead':'behind'}`}function fmtShort(tz,ms){return new Intl.DateTimeFormat('en-AU',{timeZone:tz,weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms))}function localDateStr(tz,ms){const p=localParts(tz,ms);return`${p.year}-${String(p.month).padStart(2,'0')}-${String(p.day).padStart(2,'0')}`}function localTimeStr(tz,ms){const p=localParts(tz,ms);return`${String(p.hour).padStart(2,'0')}:${String(p.minute).padStart(2,'0')}`}function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}function isWorkSlot(z,t){const p=localParts(z.tz,t);const totalMins=p.hour*60+p.minute;const h0=z.h0??DEF_H0,h1=z.h1??DEF_H1;if(totalMins<h0||totalMins>=h1)return false;const dow=new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay();if(dow===0||dow===6)return false;if(getHoliday(z.cc,`${p.year}-${String(p.month).padStart(2,'0')}-${String(p.day).padStart(2,'0')}`))return false;return true}function bestOverlap(zones,refMs){if(zones.length<2)return null;for(let o=0;o<96;o++){const t=Math.floor(refMs/1800000)*1800000+o*1800000;if(zones.every(z=>isWorkSlot(z,t)))return t}return null}function overlapDuration(zones,startMs){let mins=0;for(let d=30;d<=480;d+=30){if(zones.every(z=>isWorkSlot(z,startMs+d*60000)))mins=d;else break}return mins}function findOverlapWindows(zones,baseMs){if(zones.length<2)return[];const slots=[];const start=Math.floor(baseMs/1800000)*1800000;for(let o=0;o<96;o++){const t=start+o*1800000;const inWork=zones.filter(z=>isWorkSlot(z,t));slots.push({t,count:inWork.length,out:zones.filter(z=>!isWorkSlot(z,t)).map(z=>z.n.split(',')[0])})}const maxCount=Math.max(...slots.map(s=>s.count));if(maxCount===0)return[];const wins=[];let cur=null;for(const s of slots){if(s.count>=maxCount){if(!cur){cur={t:s.t,tEnd:s.t+1800000,count:s.count,out:s.out};wins.push(cur)}else{cur.tEnd=s.t+1800000}}else{cur=null}}return wins}let _olWins=null,_olBase=0,_olZoneKey='';function getOverlapWindows(){const key=S.zones.map(z=>z.tz).join(',');const base=Math.floor(S.refMs/1800000)*1800000;if(!_olWins||key!==_olZoneKey||Math.abs(base-_olBase)>169200000){_olBase=base;_olZoneKey=key;_olWins=findOverlapWindows(S.zones,_olBase)}return _olWins}function nearestWinIdx(wins){if(!wins.length)return 0;let best=0,bestD=Infinity;wins.forEach((w,i)=>{const d=Math.abs(w.t-S.refMs);if(d<bestD){bestD=d;best=i}});return best}function renderOverlap(){const el=document.getElementById('overlap-bar');const olMsg=document.getElementById('ol-msg');const olNav=document.getElementById('ol-nav');const olCount=document.getElementById('ol-count');if(S.zones.length<2){el.className='overlap-bar';delete el.dataset.t;return}const wins=getOverlapWindows();if(!wins.length){el.className='ov
+</script>
 </body>
 </html>
