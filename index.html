@@ -159,9 +159,6 @@ button{font-family:var(--sans);cursor:pointer}
   .btn-now.live::before{animation:none}
 }
 
-.req-btn{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(31,111,209,0.35);border-radius:6px;padding:3px 9px;cursor:pointer;line-height:18px}
-.req-btn:hover{background:rgba(31,111,209,0.16)}
-.req-btn[hidden]{display:none}
 .overlap-bar{font-family:var(--mono);font-size:10px;color:var(--text3);margin:6px 0 0;padding:5px 10px;border-radius:var(--rad-sm);display:none;align-items:center;gap:8px}
 .overlap-bar.has{color:var(--green);background:rgba(31,111,209,0.06);border:1px solid rgba(31,111,209,0.15);display:flex;cursor:pointer;transition:background 0.1s}
 .overlap-bar.has:hover{background:rgba(31,111,209,0.12)}
@@ -410,7 +407,6 @@ button{font-family:var(--sans);cursor:pointer}
 
   <div class="overlap-bar" id="overlap-bar" aria-live="polite" aria-atomic="true">
     <span class="ol-msg" id="ol-msg"></span>
-    <button class="req-btn" id="req-btn" type="button" hidden>Request this time</button>
     <span class="ol-nav hidden" id="ol-nav">
       <button class="ol-btn" id="ol-prev" title="Previous window">‹</button>
       <span class="ol-count" id="ol-count"></span>
@@ -479,8 +475,6 @@ button{font-family:var(--sans);cursor:pointer}
 </footer>
 
 <script>
-// Set to Trey's address to enable the 'Request this time' button (no credentials needed; opens a prefilled Google Calendar invite).
-const BOOKING_EMAIL = '';
 const DB = [
   {n:"Honolulu",c:"United States",cc:"US",tz:"Pacific/Honolulu",p:350964},
   {n:"Pago Pago",c:"American Samoa",cc:"AS",tz:"Pacific/Pago_Pago",p:48946},
@@ -887,8 +881,7 @@ function nearestWinIdx(wins){
   return best;
 }
 
-function setReq(show,t,end){const b=document.getElementById('req-btn');if(!b)return;b.hidden=!(show&&BOOKING_EMAIL);if(show){b.dataset.t=t;b.dataset.end=end}}
-function renderOverlap(){ setReq(false);
+function renderOverlap(){
   const el=document.getElementById('overlap-bar');
   const olMsg=document.getElementById('ol-msg');
   const olNav=document.getElementById('ol-nav');
@@ -906,7 +899,6 @@ function renderOverlap(){ setReq(false);
   const refTz=S.zones[0].tz;
   el.className='overlap-bar '+(isFull?'has':'partial');
   el.dataset.t=String(w.t);
-  setReq(isFull,w.t,w.tEnd);
 
   // Duration of this window
   const durMs=w.tEnd-w.t;
@@ -1181,21 +1173,10 @@ document.getElementById('btn-copy').addEventListener('click',async()=>{
 });
 
 document.getElementById('overlap-bar').addEventListener('click',e=>{
-  if(e.target.closest('.ol-btn')||e.target.closest('.req-btn'))return; // handled separately
+  if(e.target.closest('.ol-btn'))return; // handled separately
   const t=+document.getElementById('overlap-bar').dataset.t;
   if(!t||isNaN(t))return;
   setLive(false);S.refMs=t;initWin();syncURL();render();
-});
-document.getElementById('req-btn').addEventListener('click',e=>{
-  e.stopPropagation();
-  const b=e.currentTarget;
-  const fmt=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const url='https://calendar.google.com/calendar/render?action=TEMPLATE'
-    +'&text='+encodeURIComponent('Meeting with Trey')
-    +'&dates='+fmt(+b.dataset.t)+'/'+fmt(+b.dataset.end)
-    +'&add='+encodeURIComponent(BOOKING_EMAIL)
-    +'&details='+encodeURIComponent('Requested via time.asktrey.com');
-  window.open(url,'_blank','noopener');
 });
 document.getElementById('ol-prev').addEventListener('click',e=>{e.stopPropagation();navOverlap(-1)});
 document.getElementById('ol-next').addEventListener('click',e=>{e.stopPropagation();navOverlap(1)});
