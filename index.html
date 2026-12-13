@@ -55,7 +55,7 @@ button{font-family:var(--sans);cursor:pointer}
 .hdr h1{font-size:1.35rem;font-weight:600;letter-spacing:-0.025em;line-height:1.1;font-family:var(--mono)}
 
 .site-footer{max-width:820px;margin:0 auto;padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.footer-brand{font-family:var(--mono);font-size:11px;color:#7a8496;transition:color 0.15s}
+.footer-brand{font-family:var(--mono);font-size:12px;color:var(--text);transition:color 0.15s}
 .footer-brand:hover{color:var(--accent)}
 .footer-socials{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .footer-social{color:#7a8496;display:flex;align-items:center;transition:color 0.15s}
@@ -463,9 +463,6 @@ button{font-family:var(--sans);cursor:pointer}
 <footer class="site-footer" role="contentinfo">
   <a href="https://asktrey.com" target="_blank" rel="noopener" class="footer-brand">asktrey.com</a>
   <div class="footer-socials">
-    <a href="https://twitter.com/treyford" target="_blank" rel="noopener" class="footer-social" title="Twitter / X @treyford">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-label="Twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-    </a>
     <a href="https://www.linkedin.com/in/treyford" target="_blank" rel="noopener" class="footer-social" title="LinkedIn">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-label="LinkedIn"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
     </a>
@@ -736,7 +733,8 @@ function tzAbbr(tz,ms){
   try{const pts=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(new Date(ms));return(pts.find(p=>p.type==='timeZoneName')||{}).value||''}catch{return''}
 }
 // Default working hours (minutes from midnight)
-const DEF_H0=8*60,DEF_H1=17*60;
+const DEF_H0=8*60+15,DEF_H1=17*60;
+const SHOULDER_AM_START=4*60+30, SHOULDER_PM_END=19*60; // sleep 19:00–04:30 (local)
 function minsToTime(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function timeToMins(s){const[h,m]=s.split(':').map(Number);return h*60+(m||0)}
 
@@ -747,9 +745,8 @@ function workStatus(z,ms){
   const p=localParts(tz,ms);
   const totalMins=p.hour*60+p.minute;
   if(totalMins>=h0&&totalMins<h1)return'working';
-  const shoulder=60;
-  if(totalMins>=h0-shoulder&&totalMins<h0)return'shoulder';
-  if(totalMins>=h1&&totalMins<h1+shoulder)return'shoulder';
+  if(totalMins>=SHOULDER_AM_START&&totalMins<h0)return'shoulder';
+  if(totalMins>=h1&&totalMins<SHOULDER_PM_END)return'shoulder';
   return'sleeping';
 }
 function weekendDay(tz,ms){
@@ -790,7 +787,7 @@ function getHoliday(cc,dateStr){
 
 function truncHol(name,max=22){return name.length>max?name.slice(0,max-1)+'…':name}
 function hourColor(h){
-  if(h>=9&&h<17)return'#1f6fd1';if((h>=7&&h<9)||(h>=17&&h<20))return'#b07800';if(h>=20)return'#a0440a';return'#eef1f5';
+  if(h>=8&&h<17)return'#1f6fd1';if((h>=4&&h<8)||(h>=17&&h<19))return'#b07800';return'#a0440a';
 }
 function relOffset(refTz,thisTz,ms){
   const diff=offsetMins(thisTz,ms)-offsetMins(refTz,ms);
@@ -1364,8 +1361,8 @@ function setupDnd(listEl){
 // Build <option> elements for work-hours selects — 30-min increments, 12h AM/PM
 function hourOpts(selectedMins){
   let out='';
-  for(let m=0;m<24*60;m+=30){
-    const h=Math.floor(m/60),mn=m%60,mn2=mn===0?'00':'30';
+  for(let m=0;m<24*60;m+=15){
+    const h=Math.floor(m/60),mn=m%60,mn2=String(mn).padStart(2,'0');
     const period=h<12?'AM':'PM',h12=h===0?12:h>12?h-12:h;
     const label=`${h12}:${mn2} ${period}`;
     out+=`<option value="${m}"${m===selectedMins?' selected':''}>${label}</option>`;
