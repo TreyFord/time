@@ -28,8 +28,9 @@
   --text3: #9aa3b2;
   --accent: #1f6fd1;
   --accent-dim: rgba(31,111,209,0.10);
-  --green: #1f6fd1;
-  --amber: #b07800;
+  --green: #2e9e5b;
+  --amber: #d99100;
+  --red: #d64545;
   --orange: #ea580c;
   --red: #d64545;
   --mono: 'DM Mono','Courier New',monospace;
@@ -49,6 +50,9 @@ button{font-family:var(--sans);cursor:pointer}
 
 .hdr{padding:36px 0 28px;border-bottom:1px solid var(--border);margin-bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .hdr-brand{display:flex;align-items:center;gap:12px}
+.hdr-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hdr-chip{font-family:var(--mono);font-size:11px;padding:5px 11px;border:1px solid var(--border-mid);border-radius:999px;color:var(--text2);transition:color 0.12s,border-color 0.12s,background 0.12s;white-space:nowrap}
+.hdr-chip:hover{color:var(--accent);border-color:rgba(31,111,209,0.45);background:var(--accent-dim)}
 .hdr-logo{width:44px;height:44px;background:transparent;border-radius:0;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
 #video-logo{display:block}
 .hdr-logo video,.hdr-logo img{width:44px;height:44px;object-fit:contain;display:block;background:transparent}
@@ -100,9 +104,9 @@ button{font-family:var(--sans);cursor:pointer}
 .city-row.dragging{opacity:0.35;transform:scale(0.98)}
 .city-row.drag-over{border-color:var(--accent);border-style:dashed}
 /* Status left-border — replaces old is-ref green border */
-.city-row.status-working{border-left-color:rgba(31,111,209,0.6)}
-.city-row.status-shoulder{border-left-color:rgba(240,165,0,0.5)}
-.city-row.status-sleeping{border-left-color:rgba(11,13,15,0.5)}
+.city-row.status-working{border-left-color:rgba(46,158,91,0.7)}
+.city-row.status-shoulder{border-left-color:rgba(217,145,0,0.7)}
+.city-row.status-sleeping{border-left-color:rgba(214,69,69,0.7)}
 
 .drag-handle{opacity:0;cursor:grab;display:flex;flex-direction:column;gap:3px;padding:2px 3px;transition:opacity 0.12s;align-self:center}
 .drag-handle span{display:block;width:14px;height:1.5px;background:var(--text2);border-radius:1px}
@@ -140,7 +144,7 @@ button{font-family:var(--sans);cursor:pointer}
 .row-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;transition:background 0.35s,box-shadow 0.35s}
 .row-dot.working{background:var(--green);box-shadow:0 0 6px var(--green)}
 .row-dot.shoulder{background:var(--amber)}
-.row-dot.sleeping{background:var(--text3)}
+.row-dot.sleeping{background:var(--red)}
 
 .rm-btn{position:absolute;top:7px;right:7px;background:none;border:none;color:var(--text3);font-size:14px;line-height:1;width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-radius:4px;opacity:0;transition:opacity 0.12s,color 0.1s,background 0.1s}
 .rm-btn:hover{color:var(--red);background:rgba(248,113,113,0.1)}
@@ -349,6 +353,8 @@ button{font-family:var(--sans);cursor:pointer}
   .site-footer{padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px))}
   .footer-brand{font-size:10px}
 }
+@media (min-width:1000px){.wrap,.site-footer{max-width:1100px}}
+@media (min-width:1400px){html{zoom:1.2}}
 </style>
 </head>
 <body>
@@ -356,11 +362,14 @@ button{font-family:var(--sans);cursor:pointer}
 
   <header class="hdr">
     <div class="hdr-brand">
-      <a href="https://asktrey.com" target="_blank" rel="noopener" class="hdr-logo" title="asktrey.com">
-        <img src="logo-a.svg" width="44" height="44" alt="time.asktrey.com logo">
-      </a>
+      <img src="logo-a.svg" width="44" height="44" alt="time.asktrey.com logo" class="hdr-logo">
       <h1>Time Planner</h1>
     </div>
+    <nav class="hdr-nav" aria-label="asktrey links">
+      <a href="https://asktrey.com" class="hdr-chip">asktrey.com</a>
+      <a href="https://media.asktrey.com" class="hdr-chip">Media archive</a>
+      <a href="https://www.linkedin.com/in/treyford" target="_blank" rel="noopener" class="hdr-chip">LinkedIn</a>
+    </nav>
   </header>
 
   <div class="search-wrap" id="search-wrap-el" role="search">
@@ -438,7 +447,7 @@ button{font-family:var(--sans);cursor:pointer}
   <div class="legend gone" id="legend">
     <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div>Working</div>
     <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div>Shoulder</div>
-    <div class="leg-item"><div class="leg-dot" style="background:var(--text3)"></div>Sleeping</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--red)"></div>Sleeping</div>
     <div class="leg-item leg-keys">
       <span class="kbd-group"><kbd>←</kbd><kbd>→</kbd> ±1h</span>
       <span class="kbd-sep">·</span>
@@ -787,7 +796,7 @@ function getHoliday(cc,dateStr){
 
 function truncHol(name,max=22){return name.length>max?name.slice(0,max-1)+'…':name}
 function hourColor(h){
-  if(h>=8&&h<17)return'#1f6fd1';if((h>=4&&h<8)||(h>=17&&h<19))return'#b07800';return'#a0440a';
+  if(h>=8&&h<17)return'#2e9e5b';if((h>=4&&h<8)||(h>=17&&h<19))return'#d99100';return'#d64545';
 }
 function relOffset(refTz,thisTz,ms){
   const diff=offsetMins(thisTz,ms)-offsetMins(refTz,ms);
